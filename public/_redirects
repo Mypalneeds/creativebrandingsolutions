@@ -1,0 +1,9 @@
+# Old .html URLs -> new routes (Netlify). Keeps existing search rankings.
+/index.html      /          301
+/services.html   /services/ 301
+/about.html      /about/    301
+/contact.html    /contact/  301
+/portfolio.html  /work/     301
+/blog.html       /blog/     301
+/privacy.html    /privacy/  301
+/terms.html      /terms/    301

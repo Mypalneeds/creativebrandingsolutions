@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-navy: #00355f;
+  --color-navy-deep: #001a30;
+  --color-navy-mid: #0f5a93;
+  --color-flame: #f84520;
+  --color-amber: #fd8201;
+  --color-mist: #f3f6fa;
+  --color-line: #e2e8f0;
+  --color-ink: #0b1b2e;
+  --color-ink-soft: #52607a;
+
+  --shadow-card: 0 1px 2px rgba(11, 27, 46, 0.05), 0 12px 32px -12px rgba(11, 27, 46, 0.18);
+  --shadow-lift: 0 2px 4px rgba(11, 27, 46, 0.06), 0 28px 56px -20px rgba(0, 26, 48, 0.35);
+
+  --animate-marquee: marquee 60s linear infinite;
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  --animate-word: word-rise 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  @keyframes word-rise {
+    from {
+      transform: translateY(105%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  --animate-roll: roll 14s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+  @keyframes roll {
+    0%, 13% { transform: translateY(0); }
+    16.67%, 29.67% { transform: translateY(-1lh); }
+    33.33%, 46.33% { transform: translateY(-2lh); }
+    50%, 63% { transform: translateY(-3lh); }
+    66.67%, 79.67% { transform: translateY(-4lh); }
+    83.33%, 96.33% { transform: translateY(-5lh); }
+    100% { transform: translateY(-6lh); }
+  }
+  --animate-spin-slow: spin 28s linear infinite;
+  --animate-spin-rays: spin 140s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  @keyframes float {
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-amber);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+
+@utility container-x {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 640px) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-flame);
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
