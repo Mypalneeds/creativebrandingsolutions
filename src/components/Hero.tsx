@@ -48,14 +48,9 @@ export function Hero() {
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(rgba(255,255,255,.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.045)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_80%_70%_at_70%_40%,#000,transparent)]" aria-hidden />
       <div className="absolute -left-40 top-1/3 -z-10 size-[34rem] rounded-full bg-navy-mid/50 blur-[120px]" aria-hidden />
 
-      <div className="container-x grid items-center gap-14 pb-10 pt-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-8 lg:pb-12 lg:pt-16">
+      <div className="container-x grid items-center gap-14 pb-10 pt-14 lg:grid-cols-[1.05fr_.95fr] lg:gap-8 lg:pb-12 lg:pt-20">
         <div>
-          <p className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[.14em] text-white backdrop-blur">
-            <span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-flame opacity-75" /><span className="relative inline-flex size-2 rounded-full bg-flame" /></span>
-            Part of the ECS Group · Lagos
-          </p>
-
-          <h1 className="mt-7 text-[2.7rem] font-extrabold leading-[.98] tracking-tight sm:text-6xl xl:text-[5.2rem]" aria-label={HEADLINE.join(" ")}>
+          <h1 className="text-[2.7rem] font-extrabold leading-[.98] tracking-tight sm:text-6xl xl:text-[5.2rem]" aria-label={HEADLINE.join(" ")}>
             {HEADLINE.map((line, li) => (
               <span key={line} className="block overflow-hidden pb-[.12em]" aria-hidden>
                 <span className="block animate-word" style={{ animationDelay: `${li * 110}ms` }}>
@@ -93,9 +88,6 @@ export function Hero() {
           </div>
           <ProductDeck slugs={DECK} className="relative z-10" />
           <Badge />
-          <div className="absolute right-0 top-4 z-20 hidden animate-float items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-bold text-navy shadow-lift sm:flex" aria-hidden>
-            <Icon name="truck" className="size-4 text-flame" /> Nationwide delivery
-          </div>
         </div>
       </div>
 
