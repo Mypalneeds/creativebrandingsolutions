@@ -17,6 +17,9 @@ export function Header() {
   const open = openAt === path; // closes itself on route change, no effect needed
   const setOpen = (v: boolean) => setOpenAt(v ? path : null);
   const [sub, setSub] = useState(false);
+  // The photo menu opens on hover/focus via CSS. After a click it is forced shut until the pointer leaves, so it never lingers over the new page.
+  const [menuShut, setMenuShut] = useState(false);
+  const shutMenu = () => { setMenuShut(true); (document.activeElement as HTMLElement | null)?.blur(); };
   const [scrolled, setScrolled] = useState(false);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 28, mass: 0.4 });
@@ -26,6 +29,11 @@ export function Header() {
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
+  }, []);
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setMenuShut(true);
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
   }, []);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -45,7 +53,7 @@ export function Header() {
           {NAV.map((n) => {
             const active = isActive(n.href);
             const link = (
-              <Link href={n.href} className={clsx("relative flex h-10 items-center gap-1 rounded-full px-4 text-[15px] font-semibold transition-colors", active ? "text-flame" : "text-ink hover:text-flame")}>
+              <Link href={n.href} onClick={n.children ? shutMenu : undefined} className={clsx("relative flex h-10 items-center gap-1 rounded-full px-4 text-[15px] font-semibold transition-colors", active ? "text-flame" : "text-ink hover:text-flame")}>
                 {active && <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-flame/10" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
                 {n.label}
                 {n.children && <Icon name="down" className="size-4 transition group-hover:rotate-180 group-focus-within:rotate-180" />}
@@ -53,14 +61,14 @@ export function Header() {
             );
             if (!n.children) return <div key={n.href}>{link}</div>;
             return (
-              <div key={n.href} className="group flex h-[76px] items-center">
+              <div key={n.href} className="group flex h-[76px] items-center" data-shut={menuShut || undefined} onMouseLeave={() => setMenuShut(false)}>
                 {link}
                 {/* Full-width photo menu: hangs from the header, no gap so hover never drops */}
-                <div className="invisible absolute inset-x-0 top-full z-10 opacity-0 transition duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                <div className="invisible absolute inset-x-0 top-full z-10 opacity-0 transition duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 group-data-[shut]:!invisible group-data-[shut]:!opacity-0">
                   <div className="border-t border-line bg-white shadow-[0_30px_60px_-30px_rgba(0,26,48,.35)]">
                     <div className="container-x grid grid-cols-6 gap-4 py-6">
                       {SERVICES.map((sv) => (
-                        <Link key={sv.id} href={`/services/#${sv.id}`} className="group/card relative block aspect-[4/5] overflow-hidden rounded-2xl bg-mist">
+                        <Link key={sv.id} href={`/services/#${sv.id}`} onClick={shutMenu} className="group/card relative block aspect-[4/5] overflow-hidden rounded-2xl bg-mist">
                           <Image src={workSrc(sv.hero)} alt="" fill sizes="190px" className="object-cover transition duration-700 group-hover/card:scale-110" />
                           <span className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/30 to-transparent" aria-hidden />
                           <span className="absolute inset-x-0 bottom-0 p-4 text-white">
@@ -74,7 +82,7 @@ export function Header() {
                         <p className="relative text-lg font-extrabold leading-tight">Have a brief in mind?</p>
                         <div className="relative">
                           <p className="text-[13px] leading-snug text-white/75">Send your logo and get a mock-up.</p>
-                          <a href={waLink()} target="_blank" rel="noopener" className="mt-3 inline-flex items-center gap-2 rounded-full bg-flame px-4 py-2 text-[13px] font-bold"><WhatsAppIcon className="size-4" /> WhatsApp</a>
+                          <a href={waLink()} target="_blank" rel="noopener" onClick={shutMenu} className="mt-3 inline-flex items-center gap-2 rounded-full bg-flame px-4 py-2 text-[13px] font-bold"><WhatsAppIcon className="size-4" /> WhatsApp</a>
                         </div>
                       </div>
                     </div>
