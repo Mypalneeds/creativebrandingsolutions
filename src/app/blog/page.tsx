@@ -4,6 +4,7 @@ import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icon";
 import { CtaBand } from "@/components/CtaBand";
+import { PhotoBand } from "@/components/PhotoBand";
 import { JsonLd } from "@/components/JsonLd";
 import { abs } from "@/lib/site";
 
@@ -13,7 +14,7 @@ export default function Blog() {
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Blog", name: "Creative Branding Solutions Blog", url: abs("/blog/"), blogPost: POSTS.map((p) => ({ "@type": "BlogPosting", headline: p.title, description: p.text, datePublished: p.iso, author: { "@type": "Organization", name: "Creative Branding Solutions" } })) }} />
-      <PageHero path="/blog/" crumb="Blog" title="Branding Tips & Campaign Insight" lead="Practical guidance on print production, retail display, vehicle branding and campaign strategy from our team's day-to-day work." />
+      <PageHero photos={["leather-planner", "spiral-notebooks", "printed-hardcover-notebook"]} path="/blog/" crumb="Blog" title="Branding Tips & Campaign Insight" lead="Practical guidance on print production, retail display, vehicle branding and campaign strategy from our team's day-to-day work." />
       <div className="container-x grid gap-6 py-14 md:grid-cols-2 lg:grid-cols-3">
         {POSTS.map((p, n) => (
           <Reveal key={p.title} delay={(n % 3) * 0.06}>
@@ -32,6 +33,7 @@ export default function Blog() {
           </Reveal>
         ))}
       </div>
+      <PhotoBand rows={[["leather-planner","spiral-notebooks","printed-hardcover-notebook","pen-gift-box","notebook-gift-set","gift-paper-bag","pen-set","branded-caps"], ["branded-umbrella","scatter-cushion","cooler-bag-teal","printed-tote-bag","serving-tray","promo-paddles","laptop-bag","branded-apron"]]} />
       <CtaBand title="Have A Project In Mind?" text="Tell us what you need and we'll come back with a quote and a mock-up." />
     </>
   );

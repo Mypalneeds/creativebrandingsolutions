@@ -7,6 +7,7 @@ import { Photo } from "@/components/Photo";
 import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icon";
 import { CtaBand } from "@/components/CtaBand";
+import { PhotoBand } from "@/components/PhotoBand";
 import { Section, SectionHead, btn } from "@/components/ui";
 
 export const metadata = meta("Services: Campaign Strategy, Print & Gifting", "Creative Branding Solutions runs campaign strategy, commercial print, packaging, displays and corporate gifting as one integrated commercial programme, not separate vendors.", "/services/");
@@ -14,7 +15,7 @@ export const metadata = meta("Services: Campaign Strategy, Print & Gifting", "Cr
 export default function Services() {
   return (
     <>
-      <PageHero path="/services/" crumb="Services" title="One Campaign Strategy, Five Capabilities" lead="Print, packaging, visual graphics, gifting and office branding, planned together so your brand looks like one brand everywhere it shows up, not five vendors stitched together." />
+      <PageHero photos={["gift-paper-bag", "branded-caps", "pen-gift-box"]} path="/services/" crumb="Services" title="One Campaign Strategy, Five Capabilities" lead="Print, packaging, visual graphics, gifting and office branding, planned together so your brand looks like one brand everywhere it shows up, not five vendors stitched together." />
 
       <div className="container-x mt-8 flex flex-wrap gap-2">
         {SERVICES.map((s) => <a key={s.id} href={`#${s.id}`} className="rounded-full bg-mist px-4 py-2 text-sm font-bold text-navy transition hover:bg-navy hover:text-white">{s.short}</a>)}
@@ -64,6 +65,7 @@ export default function Services() {
         </div>
       </Section>
 
+      <PhotoBand rows={[["pen-set","gift-paper-bag","branded-caps","notebook-gift-set","cooler-bag-teal","branded-apron","spiral-notebooks","leather-planner"], ["branded-umbrella","scatter-cushion","pen-gift-box","printed-tote-bag","promo-paddles","drawstring-bag","kids-backpack","serving-tray"]]} />
       <CtaBand title="Not Sure Which Service You Need?" text="Tell us about your brand and your budget and we'll recommend the right mix of products." />
     </>
   );

@@ -6,6 +6,7 @@ import { Photo } from "@/components/Photo";
 import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icon";
 import { CtaBand } from "@/components/CtaBand";
+import { PhotoBand } from "@/components/PhotoBand";
 import { Section, SectionHead, btn } from "@/components/ui";
 
 export const metadata = meta("About Us", "Creative Branding Solutions is part of the ECS Group, with in-house manufacturing and the ability to have custom items made at the factory. One partner for POSM, print, packaging, apparel and gifting.", "/about/");
@@ -20,7 +21,7 @@ const DIFF = [
 export default function About() {
   return (
     <>
-      <PageHero path="/about/" crumb="About" title="Made In-House. Planned As One Campaign." lead="Part of the ECS Group, with in-house manufacturing and the ability to have custom items made at the factory. Not just a print vendor with a bigger catalogue." />
+      <PageHero photos={["document-bag-hand", "cabin-trolley-bags", "laptop-bag"]} path="/about/" crumb="About" title="Made In-House. Planned As One Campaign." lead="Part of the ECS Group, with in-house manufacturing and the ability to have custom items made at the factory. Not just a print vendor with a bigger catalogue." />
 
       <Section>
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
@@ -78,6 +79,7 @@ export default function About() {
         </div>
       </Section>
 
+      <PhotoBand rows={[["staff-uniform-display","promo-tee-display","branded-backpack","laptop-bag","cooler-bag-orange","branded-caps","document-bag-hand","pen-set"], ["scatter-cushion","branded-apron","cabin-trolley-bags","spiral-notebooks","branded-umbrella","gift-paper-bag","drawstring-bag","leather-planner"]]} />
       <CtaBand title="Let's Build Something Remarkable" text="Tell us what you're working on and we'll show you what's possible." />
     </>
   );

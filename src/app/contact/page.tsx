@@ -21,7 +21,7 @@ export default function Contact() {
   return (
     <>
       <JsonLd data={faqLd(CONTACT_FAQ)} />
-      <PageHero path="/contact/" crumb="Contact" title="Let's Talk Branding" lead="Tell us about your project and we'll get back to you with a free quote within one business day." />
+      <PageHero photos={["notebook-gift-set", "branded-apron", "pen-set"]} path="/contact/" crumb="Contact" title="Let's Talk Branding" lead="Tell us about your project and we'll get back to you with a free quote within one business day." />
       <div className="container-x grid grid-cols-[minmax(0,1fr)] gap-8 pt-12 lg:grid-cols-[1.4fr_1fr]">
         <ContactForm />
         <div className="min-w-0 space-y-4">
